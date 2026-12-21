@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+1797833337810-zippto_night_owl_v1.1/
+1797833337810-zippto_night_owl_v1.1.zip
+reports/exports/*
+!reports/exports/.gitkeep
+.ipynb_checkpoints/
