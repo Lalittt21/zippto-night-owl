@@ -10,10 +10,22 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / "1797833337810-zippto_night_owl_v1.1"
+DATA_CANDIDATES = [
+    ROOT / "data" / "raw",
+    ROOT / "data" / "raw" / "1797833337810-zippto_night_owl_v1.1",
+    ROOT / "1797833337810-zippto_night_owl_v1.1",
+]
 OUTPUT_DIR = ROOT / "reports" / "exports"
 LAUNCH = pd.Timestamp("2026-09-28 00:00:00")
 Z95 = 1.959963984540054
+
+
+def find_data_dir() -> Path:
+    for candidate in DATA_CANDIDATES:
+        if (candidate / "orders.csv").exists():
+            return candidate
+    expected = " or ".join(str(path) for path in DATA_CANDIDATES)
+    raise FileNotFoundError(f"Could not find orders.csv. Extract the challenge data into one of: {expected}")
 
 
 def normal_pvalue(z: float) -> float:
@@ -109,12 +121,13 @@ def clean_orders(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, int]]:
 
 
 def main() -> None:
-    raw = pd.read_csv(DATA_DIR / "orders.csv", low_memory=False)
-    customers = pd.read_csv(DATA_DIR / "customers.csv", dtype={"customer_id": "string"})
-    assignments = pd.read_csv(DATA_DIR / "experiment_assignment.csv", dtype={"customer_id": "string"})
-    stores = pd.read_csv(DATA_DIR / "stores.csv", dtype={"store_id": "string"})
-    rider_costs = pd.read_csv(DATA_DIR / "cost_rider_by_hour.csv")
-    costs = json.loads((DATA_DIR / "cost_sheet.json").read_text(encoding="utf-8"))
+    data_dir = find_data_dir()
+    raw = pd.read_csv(data_dir / "orders.csv", low_memory=False)
+    customers = pd.read_csv(data_dir / "customers.csv", dtype={"customer_id": "string"})
+    assignments = pd.read_csv(data_dir / "experiment_assignment.csv", dtype={"customer_id": "string"})
+    stores = pd.read_csv(data_dir / "stores.csv", dtype={"store_id": "string"})
+    rider_costs = pd.read_csv(data_dir / "cost_rider_by_hour.csv")
+    costs = json.loads((data_dir / "cost_sheet.json").read_text(encoding="utf-8"))
 
     cleaned, audit = clean_orders(raw)
     audit["raw_status_counts"] = {str(k): int(v) for k, v in raw.status.value_counts().items()}

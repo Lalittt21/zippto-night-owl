@@ -38,6 +38,16 @@ dashboard/      # dashboard implementation or source
 docs/           # metric definitions, decisions, and research notes
 ```
 
+## Run the analysis
+
+Install the project dependencies with `python -m pip install -r requirements.txt`. Place the extracted v1.1 files either in `data/raw/` or in the original extracted folder name at the project root. Then run:
+
+```bash
+python src/analyze_challenge.py
+```
+
+The script writes aggregate JSON/CSV outputs under `reports/exports/`. Raw data and generated outputs stay out of Git; the public repository contains the analysis code and documented findings.
+
 ## Metric definitions
 
 Definitions will be confirmed against the data dictionary and cost sheet before results are reported.
