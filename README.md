@@ -8,7 +8,8 @@ Round 2 project in progress. The data audit, 12 answers, experiment readout, int
 
 - [Answer table](reports/answer_table.md) and [SQL queries](sql/answers.sql)
 - [Preliminary findings](reports/preliminary_findings.md)
-- [Interactive dashboard](docs/index.html) and [Tableau and Power BI guide](docs/bi_guide.md)
+- [Live interactive dashboard](https://lalittt21.github.io/zippto-night-owl/) and [Tableau and Power BI guide](docs/bi_guide.md)
+- [Dashboard HTML source](docs/index.html) and [BI import data](dashboard/night_owl_metrics.csv)
 - [CFO memo](reports/cfo_memo.md), [walkthrough](docs/walkthrough.md) and [AI use note](docs/ai_use.md)
 
 ## Questions
