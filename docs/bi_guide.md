@@ -2,6 +2,16 @@
 
 The interactive dashboard is [docs/index.html](index.html). The same operational data is available as [dashboard/night_owl_metrics.csv](../dashboard/night_owl_metrics.csv) for Tableau and Power BI.
 
+## Packaged Tableau workbook
+
+Download [Zippto Night Owl.twbx](../dashboard/tableau/Zippto%20Night%20Owl.twbx) and open it in Tableau Desktop. The package includes the aggregate CSV and a dashboard called **Night Owl overview** with city, hour, weekly order and service views.
+
+The workbook was generated from Tableau XML by `src/build_tableau.py`. Desktop control failed in this environment, so rendering and filter behavior still need a visual check in Tableau. If Tableau asks for the data source, reconnect it to `dashboard/night_owl_metrics.csv` in your checkout. If a filter changes only one view, use **Apply to Worksheets → All Using This Data Source** on the filter.
+
+Regenerate the package with `python src/build_tableau.py` after updating the CSV.
+
+## Import data into either tool
+
 Each CSV row represents a city, launch week, IST hour, hour band and experiment group. The measures are additive totals. Calculate ratios from sums after applying filters. Week 9 contains the final partial day.
 
 ## Tableau
@@ -46,4 +56,4 @@ Hour `-1` means a store night with no delivered orders. These rows carry fixed c
 
 The operational CSV contains aggregate data only. The experiment comparison uses assigned users, including users with zero orders. Use the experiment section of the interactive dashboard and [preliminary findings](../reports/preliminary_findings.md) for those estimates and confidence intervals.
 
-To regenerate the dashboard and CSV, run `python src/analyze_challenge.py` followed by `python src/build_dashboard.py` from the repository root.
+To regenerate the website, CSV and Tableau package, run `python src/analyze_challenge.py`, `python src/build_dashboard.py` and `python src/build_tableau.py` from the repository root. To change the website design without rebuilding the data, edit the files in `dashboard/` and run `python src/render_site.py`.

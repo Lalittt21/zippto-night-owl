@@ -9,6 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 from analyze_challenge import LAUNCH, ROOT, canonical_city, clean_orders, find_data_dir
+from render_site import main as render_site
 
 
 def main() -> None:
@@ -65,13 +66,7 @@ def main() -> None:
     out = ROOT / "dashboard"
     out.mkdir(exist_ok=True)
     metrics.to_csv(out / "night_owl_metrics.csv", index=False, float_format="%.6f")
-    result_path = ROOT / "reports" / "exports" / "analysis_results.json"
-    experiment = json.loads(result_path.read_text(encoding="utf-8"))["experiment"]
-    payload = {"metrics": json.loads(metrics.to_json(orient="records", double_precision=10)),
-               "experiment": {k: v for k, v in experiment.items() if k != "weekly_night_order_frequency_effect"},
-               "weekly": experiment["weekly_night_order_frequency_effect"]}
-    template = (out / "template.html").read_text(encoding="utf-8")
-    (ROOT / "docs" / "index.html").write_text(template.replace("__DASHBOARD_DATA__", json.dumps(payload, ensure_ascii=True, allow_nan=False)), encoding="utf-8")
+    render_site()
     print(f"Wrote {len(metrics)} aggregate rows to {out}")
 
 

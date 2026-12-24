@@ -10,6 +10,7 @@ Round 2 project in progress. The data audit, 12 answers, experiment readout, int
 - [Preliminary findings](reports/preliminary_findings.md)
 - [Live interactive dashboard](https://lalittt21.github.io/zippto-night-owl/) and [Tableau and Power BI guide](docs/bi_guide.md)
 - [Dashboard HTML source](docs/index.html) and [BI import data](dashboard/night_owl_metrics.csv)
+- [Download the Tableau workbook](dashboard/tableau/Zippto%20Night%20Owl.twbx)
 - [CFO memo](reports/cfo_memo.md), [walkthrough](docs/walkthrough.md) and [AI use note](docs/ai_use.md)
 
 ## Questions
@@ -52,9 +53,12 @@ Install the project dependencies with `python -m pip install -r requirements.txt
 python src/analyze_challenge.py
 python src/build_answer_db.py
 python src/build_dashboard.py
+python src/build_tableau.py
 ```
 
 The analysis writes aggregate JSON and CSV outputs under `reports/exports/`. The SQL step creates a local SQLite database under `data/processed/`. The dashboard step produces `docs/index.html` and the aggregate BI import file `dashboard/night_owl_metrics.csv`. Raw data and local databases stay out of Git.
+
+The Tableau step packages the workbook and its CSV. The website source lives in `dashboard/experience.html`, `dashboard/site.css` and `dashboard/site.js`. Run `python src/render_site.py` to rebuild the site from the existing aggregate outputs.
 
 ## Metric definitions
 

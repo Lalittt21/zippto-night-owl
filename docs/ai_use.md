@@ -15,4 +15,4 @@ The first dashboard export code misspelled the packaging cost column as `packgin
 
 ## Limitations
 
-The reported confidence intervals use approximate normal methods. Weekly comparisons are exploratory and do not adjust for multiple comparisons. The Windows computer use helper failed to start, so the dashboard was generated as a standalone HTML file with a separate BI import dataset. Its appearance in Tableau and Power BI has not been checked in those desktop applications.
+The reported confidence intervals use approximate normal methods. Weekly comparisons are exploratory and do not adjust for multiple comparisons. The Windows computer use helper failed to start, so the website and packaged Tableau workbook were generated from source files. The Tableau workbook has not been opened for a visual check in Desktop. Power BI has an import guide and aggregate data.
