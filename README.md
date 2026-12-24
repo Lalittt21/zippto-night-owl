@@ -4,7 +4,12 @@ Analysis of Zippto's midnight-to-4 AM grocery delivery launch: are late-night or
 
 ## Status
 
-Round 2 project in progress. Findings will be added only after the supplied data has been audited and calculations reconciled. This repository is intended to show the analysis, its decisions, and its limitations; it does not claim results before the work is complete.
+Round 2 project in progress. The data audit, 12 answers, experiment readout, interactive dashboard and draft CFO memo are available.
+
+- [Answer table](reports/answer_table.md) and [SQL queries](sql/answers.sql)
+- [Preliminary findings](reports/preliminary_findings.md)
+- [Interactive dashboard](docs/index.html) and [Tableau and Power BI guide](docs/bi_guide.md)
+- [CFO memo](reports/cfo_memo.md), [walkthrough](docs/walkthrough.md) and [AI use note](docs/ai_use.md)
 
 ## Questions
 
@@ -13,7 +18,7 @@ Round 2 project in progress. Findings will be added only after the supplied data
 3. Are any experiment effects sustained across the eight launch weeks, or do they fade?
 4. Are night customers also more active during daytime hours?
 
-The full set of 12 business questions will be transcribed from the challenge data/brief before analysis begins.
+The [answer table](reports/answer_table.md) covers all 12 supplied business questions.
 
 ## Deliverables
 
@@ -44,9 +49,11 @@ Install the project dependencies with `python -m pip install -r requirements.txt
 
 ```bash
 python src/analyze_challenge.py
+python src/build_answer_db.py
+python src/build_dashboard.py
 ```
 
-The script writes aggregate JSON/CSV outputs under `reports/exports/`. Raw data and generated outputs stay out of Git; the public repository contains the analysis code and documented findings.
+The analysis writes aggregate JSON and CSV outputs under `reports/exports/`. The SQL step creates a local SQLite database under `data/processed/`. The dashboard step produces `docs/index.html` and the aggregate BI import file `dashboard/night_owl_metrics.csv`. Raw data and local databases stay out of Git.
 
 ## Metric definitions
 

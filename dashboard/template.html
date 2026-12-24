@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zippto Night Owl | Operations dashboard</title>
+<style>
+:root{color-scheme:light;--ink:#142638;--muted:#51677a;--paper:#f1f5f7;--card:#fff;--line:#d8e2e8;--teal:#087e83;--red:#b13b48;--navy:#122a40}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+header{background:var(--navy);color:white;padding:32px max(5vw,20px)}header p{color:#bed5e2;margin:5px 0 0}
+.eyebrow{font-size:12px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:#71d6d2}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.15;margin:6px 0}h2{font-size:21px;margin:0 0 4px}h3{font-size:16px;margin:0}
+main{max-width:1500px;margin:auto;padding:24px max(4vw,18px) 40px}
+.filters,.panel,.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.filters{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:16px;margin-bottom:18px}
+label{display:grid;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+select,button{font:inherit;border:1px solid #bdccd6;border-radius:7px;background:white;color:var(--ink);padding:8px 12px}
+button{cursor:pointer;font-weight:650}button:hover{background:#e5f3f2}select:focus-visible,button:focus-visible{outline:3px solid #53b8b4}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi,.panel{padding:18px}.kpi span,.sub{color:var(--muted);font-size:13px}.kpi strong{display:block;font-size:clamp(21px,2.8vw,36px);line-height:1.3;letter-spacing:-.04em}
+.negative{color:var(--red)}.positive{color:var(--teal)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{min-width:0}
+.panel .sub{margin:0 0 16px}.wide{grid-column:1/-1}.barrow{display:grid;grid-template-columns:95px 1fr 82px;gap:8px;align-items:center;margin:11px 0;font-size:13px}
+.track{position:relative;height:20px;background:#edf2f5;border-radius:4px;overflow:hidden}.zero{position:absolute;top:0;bottom:0;width:1px;background:#718596;z-index:1}
+.bar{position:absolute;top:3px;height:14px;border-radius:3px;background:var(--teal)}.bar.neg{background:var(--red)}.value{text-align:right;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font:12px system-ui,sans-serif;fill:var(--muted)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:9px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--teal)}
+.experiment{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 20px}
+.stat{background:#f2f6f8;padding:12px;border-radius:8px}.stat strong{display:block;font-size:22px}.stat small{color:var(--muted)}
+details{margin-top:18px;color:var(--muted);font-size:13px}summary{cursor:pointer;font-weight:700}
+footer{color:var(--muted);font-size:12px;margin-top:20px}.empty{color:var(--muted);padding:18px 0}
+@media(max-width:800px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+@media(max-width:480px){.experiment{grid-template-columns:1fr}.filters label{width:45%}select{width:100%}.barrow{grid-template-columns:80px 1fr 70px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">India AI Open · Data Analyst</div><h1>Zippto Night Owl</h1><p>Launch performance and free delivery experiment · IST</p></header>
+<main>
+<section class="filters" aria-label="Filter operations">
+<label>City<select id="city"></select></label><label>Launch week<select id="week"></select></label>
+<label>Hour band<select id="band"></select></label><label>Hour (IST)<select id="hour"></select></label>
+<label>Experiment group<select id="group"></select></label><button id="reset">Reset filters</button>
+</section>
+<section class="kpis" aria-label="Filtered operational metrics">
+<div class="kpi"><span>Delivered orders</span><strong id="orders"></strong></div>
+<div class="kpi"><span>Net GMV</span><strong id="gmv"></strong></div>
+<div class="kpi"><span>Average order value</span><strong id="aov"></strong></div>
+<div class="kpi"><span>Contribution / order</span><strong id="cm"></strong></div>
+</section>
+<div class="grid">
+<section class="panel"><h2>Contribution by city</h2><p class="sub">₹ per delivered order, including allocated night store costs</p><div id="cityBars"></div></section>
+<section class="panel"><h2>Economics by hour</h2><p class="sub">Contribution per delivered order · local time</p><div id="hourChart"></div></section>
+<section class="panel"><h2>Service performance</h2><p class="sub">On-time deliveries within the promised minutes</p><div id="service"></div></section>
+<section class="panel"><h2>Cost breakdown</h2><p class="sub">Amounts for the current selection</p><div id="costs"></div></section>
+<section class="panel wide"><h2>Free delivery experiment</h2><p class="sub">All assigned users across the launch period. This experiment readout is independent of the filters above.</p>
+<div class="experiment" id="experiment"></div><h3>Night order frequency lift by week</h3>
+<p class="sub">Free delivery minus control, orders per assigned user. Whiskers show 95% confidence intervals.</p><div id="weekly"></div>
+</section>
+</div>
+<details><summary>Definitions and limitations</summary>
+<p>Night is 00:00–03:59 IST. Launch starts 28 September 2026. Week 9 contains the final partial day. Net GMV subtracts linked refunds. Average order value uses gross GMV divided by delivered orders. Contribution uses the supplied goods margin and delivery fees, less rider, packaging and night store costs, with refund adjustments.</p>
+<p>Night store costs are allocated across delivered orders at each store and date. Store nights without orders appear under the “Unallocated” group and “No orders” hour. Selecting an hour or experiment group can exclude these costs. The group filter describes operational orders and cannot replace the randomized user level comparison below. Costs outside the supplied sheet are excluded.</p>
+</details>
+<footer>Zippto Night Owl · Aggregated challenge data · Generated from the reproducible Python analysis</footer>
+</main>
+<script>
+const data=__DASHBOARD_DATA__;
+const ids=['city','week','band','hour','group'];
+const labels={city:'city',week:'week',band:'band',hour:'hour',group:'experiment_group'};
+const el=id=>document.getElementById(id);
+const money=v=>v==null||!Number.isFinite(v)?'—':new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(v);
+const precise=v=>v==null||!Number.isFinite(v)?'—':new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
+const num=v=>new Intl.NumberFormat('en-IN',{maximumFractionDigits:0}).format(v);
+const hourLabel=v=>Number(v)<0?'No orders':String(v).padStart(2,'0')+':00';
+const pretty=v=>String(v).replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
+function options(id,values,format=pretty){const s=el(id);s.add(new Option('All',''));values.forEach(v=>s.add(new Option(format(v),String(v))));s.addEventListener('change',render)}
+options('city',[...new Set(data.metrics.map(r=>r.city))].sort());
+options('week',[...new Set(data.metrics.map(r=>r.week))].sort((a,b)=>a-b),v=>'Week '+v);
+options('band',['Night','Day']);options('hour',[...new Set(data.metrics.map(r=>r.hour))].sort((a,b)=>a-b),hourLabel);
+options('group',[...new Set(data.metrics.map(r=>r.experiment_group))].sort());
+el('reset').onclick=()=>{ids.forEach(id=>el(id).value='');render()};
+function sum(rows,key){return rows.reduce((a,r)=>a+(Number(r[key])||0),0)}
+function ratio(rows,key){const n=sum(rows,'orders');return n?sum(rows,key)/n:null}
+function bars(target,items,format){if(!items.length){el(target).innerHTML='<div class="empty">No data for this selection.</div>';return}
+ const max=Math.max(0,...items.map(x=>x.v)),min=Math.min(0,...items.map(x=>x.v)),span=max-min||1,zero=-min/span*100;
+ el(target).innerHTML=items.map(x=>{const end=(x.v-min)/span*100;return '<div class="barrow"><span>'+x.label+'</span><div class="track"><i class="zero" style="left:'+zero+'%"></i><i class="bar '+(x.v<0?'neg':'')+'" style="left:'+Math.min(zero,end)+'%;width:'+Math.abs(end-zero)+'%"></i></div><span class="value">'+format(x.v)+'</span></div>'}).join('')}
+function hourly(rows){
+ const points=Array.from({length:24},(_,h)=>{const a=rows.filter(r=>r.hour===h);return {h,v:ratio(a,'contribution')}}).filter(x=>x.v!==null);
+ if(!points.length){el('hourChart').innerHTML='<div class="empty">No delivered orders in this selection.</div>';return}
+ const lo=Math.min(0,...points.map(p=>p.v)),hi=Math.max(0,...points.map(p=>p.v)),span=hi-lo||1;
+ const y=v=>145-(v-lo)/span*115, x=h=>48+h*18.5;
+ let svg='<svg viewBox="0 0 500 180" role="img" aria-label="Contribution per order by hour">';
+ [lo,0,hi].filter((v,i,a)=>a.indexOf(v)===i).forEach(v=>{svg+='<line x1="42" x2="480" y1="'+y(v)+'" y2="'+y(v)+'" stroke="#d8e2e8"/><text x="36" y="'+(y(v)+4)+'" text-anchor="end">'+Math.round(v)+'</text>'});
+ points.forEach(p=>{const top=Math.min(y(0),y(p.v));svg+='<rect x="'+(x(p.h)-5)+'" y="'+top+'" width="11" height="'+Math.max(1,Math.abs(y(0)-y(p.v)))+'" rx="2" fill="'+(p.v<0?'#b13b48':'#087e83')+'"><title>'+hourLabel(p.h)+' · '+precise(p.v)+'</title></rect>'});
+ [0,4,8,12,16,20,23].forEach(h=>{svg+='<text x="'+x(h)+'" y="168" text-anchor="middle">'+String(h).padStart(2,'0')+'</text>'});
+ el('hourChart').innerHTML=svg+'</svg>';
+}
+function render(){
+ const rows=data.metrics.filter(r=>ids.every(id=>el(id).value===''||String(r[labels[id]])===el(id).value));
+ const n=sum(rows,'orders'),cm=ratio(rows,'contribution');
+ el('orders').textContent=num(n);el('gmv').textContent=money(sum(rows,'net_gmv'));
+ el('aov').textContent=n?precise(sum(rows,'gmv')/n):'—';el('cm').textContent=precise(cm);
+ el('cm').className=cm<0?'negative':cm>0?'positive':'';
+ const cities=[...new Set(rows.map(r=>r.city))].map(city=>({label:city,v:ratio(rows.filter(r=>r.city===city),'contribution')})).filter(x=>x.v!==null).sort((a,b)=>a.v-b.v);
+ bars('cityBars',cities,precise);hourly(rows);
+ const ontime=n?100*sum(rows,'on_time_orders')/n:null;
+ el('service').innerHTML=ontime===null?'<div class="empty">No delivered orders.</div>':'<div class="stat"><small>On time</small><strong>'+ontime.toFixed(1)+'%</strong><small>'+num(sum(rows,'on_time_orders'))+' of '+num(n)+' deliveries</small></div>';
+ const costs=[['Net revenue',sum(rows,'net_revenue')],['Rider',sum(rows,'rider_cost')],['Packaging',sum(rows,'packaging_cost')],['Night store',sum(rows,'store_cost')]];
+ el('costs').innerHTML=costs.map(([k,v])=>'<div class="barrow" style="grid-template-columns:1fr 1fr"><span>'+k+'</span><span class="value">'+money(v)+'</span></div>').join('');
+}
+function experiment(){
+ const e=data.experiment,f=e.night_orders_per_assigned_user,c=e.conversion_to_at_least_one_night_order,m=e.night_variable_contribution_margin_per_assigned_user;
+ el('experiment').innerHTML=[['Night orders / user','+'+f.percent_lift.toFixed(1)+'%','Relative lift'],['Conversion',(100*c.difference>=0?'+':'')+(100*c.difference).toFixed(2)+' pp','Difference in conversion'],['Variable margin / user',precise(m.difference),'Free delivery minus control']].map(([a,b,d])=>'<div class="stat"><small>'+a+'</small><strong>'+b+'</strong><small>'+d+'</small></div>').join('');
+ const lo=Math.min(0,...data.weekly.map(w=>w.ci95_low)),hi=Math.max(0,...data.weekly.map(w=>w.ci95_high));
+ const x=v=>85+(v-lo)/(hi-lo||1)*370;
+ let s='<svg viewBox="0 0 500 265" role="img" aria-label="Weekly experiment effects and confidence intervals"><line x1="'+x(0)+'" x2="'+x(0)+'" y1="9" y2="235" stroke="#879aa8" stroke-dasharray="4 4"/>';
+ data.weekly.forEach((w,i)=>{const y=22+i*28;s+='<text x="7" y="'+(y+4)+'">Week '+w.week_index+'</text><line x1="'+x(w.ci95_low)+'" x2="'+x(w.ci95_high)+'" y1="'+y+'" y2="'+y+'" stroke="#087e83" stroke-width="2"/><circle cx="'+x(w.difference)+'" cy="'+y+'" r="4" fill="#087e83"><title>'+w.difference.toFixed(4)+'</title></circle>'});
+ s+='<text x="'+x(0)+'" y="253" text-anchor="middle">0</text><text x="455" y="253" text-anchor="end">Orders / user</text></svg>';
+ el('weekly').innerHTML=s;
+}
+render();experiment();
+</script>
+</body>
+</html>
