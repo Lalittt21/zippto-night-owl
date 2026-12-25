@@ -4,9 +4,6 @@ The workbook uses Tableau's XML format and a bundled text connection.
 Open it in Tableau Desktop to confirm rendering in your installed version.
 """
 
-import csv
-import io
-import uuid
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -72,11 +69,6 @@ def instance(parent, name):
         name=f"[{ref}]", pivot="key", type=typ)
 
 
-def simple_id(parent, name):
-    value = str(uuid.uuid5(uuid.NAMESPACE_URL, "zippto-night-owl/" + name)).upper()
-    add(parent, "simple-id", uuid="{" + value + "}")
-
-
 def datasource(root):
     ds = add(add(root, "datasources"), "datasource", caption="Night Owl metrics",
              inline="true", name=DS, version="18.1")
@@ -132,7 +124,6 @@ def worksheet(parent, name, row, col, mark, color=None):
         add(enc, "color", column=field_ref(color))
     add(table, "rows").text = field_ref(row) if row else ""
     add(table, "cols").text = field_ref(col) if col else ""
-    simple_id(ws, name)
 
 
 def dashboard(root):
@@ -152,13 +143,11 @@ def dashboard(root):
     for i, field in enumerate(FILTERS, start=6):
         zone(i, 81000, 9000 + (i - 6) * 11000, 18000, 10000,
              name=SHEETS[0], param=field_ref(field), mode="checkdropdown", type_v2="filter")
-    simple_id(dash, "Night Owl overview")
 
 
 def main():
-    root = ET.Element("workbook", {"original-version": "26.3", "version": "26.3",
-                                  "source-platform": "win", "source-build": "0.0.0 (0000.0.0.0)"})
-    add(add(root, "document-format-change-manifest"), "ManifestByVersion")
+    root = ET.Element("workbook", {"version": "18.1", "source-platform": "win",
+                                  "source-build": "0.0.0 (0000.25.1024.2150)"})
     datasource(root)
     sheets = add(root, "worksheets")
     worksheet(sheets, SHEETS[0], "city", "Night CM per order", "Bar")
