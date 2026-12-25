@@ -156,7 +156,9 @@ def dashboard(root):
 
 
 def main():
-    root = ET.Element("workbook", {"version": "18.1", "source-build": "0.0.0 (0000.25.1024.2150)"})
+    root = ET.Element("workbook", {"original-version": "26.3", "version": "26.3",
+                                  "source-platform": "win", "source-build": "0.0.0 (0000.0.0.0)"})
+    add(add(root, "document-format-change-manifest"), "ManifestByVersion")
     datasource(root)
     sheets = add(root, "worksheets")
     worksheet(sheets, SHEETS[0], "city", "Night CM per order", "Bar")
