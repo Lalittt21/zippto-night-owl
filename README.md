@@ -12,6 +12,8 @@ Round 2 project in progress. The data audit, 12 answers, experiment readout, int
 - [Dashboard HTML source](docs/index.html) and [BI import data](dashboard/night_owl_metrics.csv)
 - [Download the Tableau workbook](dashboard/tableau/Zippto%20Night%20Owl.twbx)
 - [CFO memo](reports/cfo_memo.md), [walkthrough](docs/walkthrough.md) and [AI use note](docs/ai_use.md)
+- [Submission PDF report](output/pdf/Zippto%20Night%20Owl%20Report.pdf)
+- [Streamlit dashboard source](streamlit_app.py)
 
 ## Questions
 
@@ -59,6 +61,14 @@ python src/build_tableau.py
 The analysis writes aggregate JSON and CSV outputs under `reports/exports/`. The SQL step creates a local SQLite database under `data/processed/`. The dashboard step produces `docs/index.html` and the aggregate BI import file `dashboard/night_owl_metrics.csv`. Raw data and local databases stay out of Git.
 
 The Tableau step packages the workbook and its CSV. The website source lives in `dashboard/experience.html`, `dashboard/site.css` and `dashboard/site.js`. Run `python src/render_site.py` to rebuild the site from the existing aggregate outputs.
+
+## Streamlit dashboard
+
+Run `streamlit run streamlit_app.py` after installing `requirements.txt`. To publish for the submission form, open [Streamlit Community Cloud](https://share.streamlit.io/), create an app from `Lalittt21/zippto-night-owl`, branch `main`, and entrypoint `streamlit_app.py`. Use Python 3.12 and confirm the app is publicly viewable. Submit the resulting `streamlit.app` URL.
+
+The HTML site is also available on GitHub Pages. The form lists Streamlit among its supported dashboard platforms.
+
+The PDF was generated with `python src/build_report_pdf.py` using ReportLab and the Windows Segoe UI fonts.
 
 ## Metric definitions
 

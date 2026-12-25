@@ -11,6 +11,7 @@ def main() -> None:
     dashboard = ROOT / "dashboard"
     metrics = pd.read_csv(dashboard / "night_owl_metrics.csv")
     experiment = json.loads((ROOT / "reports" / "exports" / "analysis_results.json").read_text(encoding="utf-8"))["experiment"]
+    (dashboard / "experiment_summary.json").write_text(json.dumps(experiment, indent=2), encoding="utf-8")
     payload = {
         "metrics": json.loads(metrics.to_json(orient="records", double_precision=10)),
         "experiment": {k: v for k, v in experiment.items() if k != "weekly_night_order_frequency_effect"},

@@ -1,0 +1,198 @@
+{
+  "randomization_unit": "customer_id (confirmed by assignment file; one row per customer)",
+  "assigned_users": 42000,
+  "free_delivery_users": 21098,
+  "control_users": 20902,
+  "sample_ratio_mismatch_p_value_approx": 0.33887923920749075,
+  "prelaunch_delivered_orders_per_assigned_user_balance": {
+    "treatment_mean": 3.40757417764717,
+    "control_mean": 3.4141230504257964,
+    "difference": -0.006548872778626258,
+    "ci95_low": -0.06482739137342862,
+    "ci95_high": 0.051729645816176104,
+    "p_value": 0.8256803191662926
+  },
+  "assigned_user_city_balance": [
+    {
+      "city": "Bengaluru",
+      "free_delivery_share": 0.34387145701014316,
+      "control_share": 0.340589417280643,
+      "difference_percentage_points": 0.32820397295001413
+    },
+    {
+      "city": "Gurugram",
+      "free_delivery_share": 0.1767466110531804,
+      "control_share": 0.18170509999043155,
+      "difference_percentage_points": -0.49584889372511487
+    },
+    {
+      "city": "Hyderabad",
+      "free_delivery_share": 0.17665181533794672,
+      "control_share": 0.17849966510381782,
+      "difference_percentage_points": -0.18478497658711013
+    },
+    {
+      "city": "Mumbai",
+      "free_delivery_share": 0.3027301165987297,
+      "control_share": 0.2992058176251077,
+      "difference_percentage_points": 0.3524298973622053
+    }
+  ],
+  "conversion_to_at_least_one_night_order": {
+    "treatment_mean": 0.21528106929566784,
+    "control_mean": 0.2117500717634676,
+    "difference": 0.0035309975322002363,
+    "ci95_low": -0.0043072363163911345,
+    "ci95_high": 0.011369231380791607,
+    "p_value": 0.3772729780691435
+  },
+  "night_orders_per_assigned_user": {
+    "treatment_mean": 0.74670584889563,
+    "control_mean": 0.6501291742416994,
+    "difference": 0.0965766746539306,
+    "ci95_low": 0.06696087890012478,
+    "ci95_high": 0.12619247040773643,
+    "p_value": 1.643589865088116e-10,
+    "percent_lift": 14.854997818945158
+  },
+  "night_order_gmv_aov": {
+    "treatment_mean": 475.53594071346964,
+    "control_mean": 474.54272205460296,
+    "difference": 0.9932186588666809,
+    "ci95_low": -4.206460892883362,
+    "ci95_high": 6.192898210616724,
+    "p_value": 0.7081192214413168
+  },
+  "night_variable_contribution_margin_per_assigned_user": {
+    "treatment_mean": 25.708060384870606,
+    "control_mean": 38.44217255764999,
+    "difference": -12.734112172779383,
+    "ci95_low": -14.346841442543425,
+    "ci95_high": -11.121382903015341,
+    "p_value": 5.04799142365381e-54,
+    "metric_note": "Variable contribution margin per assigned user; fixed night-store costs are common and are included separately in service-level economics."
+  },
+  "night_fully_loaded_contribution_margin_per_assigned_user": {
+    "treatment_mean": -27.566012600642424,
+    "control_mean": -8.138231621454695,
+    "difference": -19.42778097918773,
+    "ci95_low": -20.807238152950507,
+    "ci95_high": -18.048323805424953,
+    "p_value": 1.0120392553276263e-167,
+    "metric_note": "Fully loaded per assigned user: orderful store-night cost allocated per delivered order; zero-order store-night cost spread equally across all assigned users."
+  },
+  "weekly_night_order_frequency_effect": [
+    {
+      "week_index": 1,
+      "week_start_ist": "2026-09-28",
+      "week_end_exclusive_ist": "2026-10-05",
+      "orders_per_user_free_delivery": 0.10839890036970329,
+      "orders_per_user_control": 0.07937039517749497,
+      "difference": 0.029028505192208315,
+      "ci95_low": 0.022236592553505997,
+      "ci95_high": 0.03582041783091063,
+      "p_value": 5.436365036191966e-17,
+      "users_free_delivery": 21098,
+      "users_control": 20902,
+      "night_orders": 3946
+    },
+    {
+      "week_index": 2,
+      "week_start_ist": "2026-10-05",
+      "week_end_exclusive_ist": "2026-10-12",
+      "orders_per_user_free_delivery": 0.10034126457484122,
+      "orders_per_user_control": 0.07889197206008994,
+      "difference": 0.021449292514751278,
+      "ci95_low": 0.01490918186633379,
+      "ci95_high": 0.027989403163168766,
+      "p_value": 1.2929249656075013e-10,
+      "users_free_delivery": 21098,
+      "users_control": 20902,
+      "night_orders": 3766
+    },
+    {
+      "week_index": 3,
+      "week_start_ist": "2026-10-12",
+      "week_end_exclusive_ist": "2026-10-19",
+      "orders_per_user_free_delivery": 0.09536448952507347,
+      "orders_per_user_control": 0.08511147258635537,
+      "difference": 0.010253016938718093,
+      "ci95_low": 0.003652032885103881,
+      "ci95_high": 0.016854000992332304,
+      "p_value": 0.002332026913434472,
+      "users_free_delivery": 21098,
+      "users_control": 20902,
+      "night_orders": 3791
+    },
+    {
+      "week_index": 4,
+      "week_start_ist": "2026-10-19",
+      "week_end_exclusive_ist": "2026-10-26",
+      "orders_per_user_free_delivery": 0.09043511233292255,
+      "orders_per_user_control": 0.07903549899531145,
+      "difference": 0.011399613337611095,
+      "ci95_low": 0.00511415975829693,
+      "ci95_high": 0.01768506691692526,
+      "p_value": 0.00037842667592639473,
+      "users_free_delivery": 21098,
+      "users_control": 20902,
+      "night_orders": 3560
+    },
+    {
+      "week_index": 5,
+      "week_start_ist": "2026-10-26",
+      "week_end_exclusive_ist": "2026-11-02",
+      "orders_per_user_free_delivery": 0.08830220874016495,
+      "orders_per_user_control": 0.08013587216534303,
+      "difference": 0.008166336574821922,
+      "ci95_low": 0.001853668008980086,
+      "ci95_high": 0.014479005140663758,
+      "p_value": 0.011228924310686624,
+      "users_free_delivery": 21098,
+      "users_control": 20902,
+      "night_orders": 3538
+    },
+    {
+      "week_index": 6,
+      "week_start_ist": "2026-11-02",
+      "week_end_exclusive_ist": "2026-11-09",
+      "orders_per_user_free_delivery": 0.09166745663096028,
+      "orders_per_user_control": 0.08147545689407712,
+      "difference": 0.010191999736883159,
+      "ci95_low": 0.0038112957627315213,
+      "ci95_high": 0.016572703711034795,
+      "p_value": 0.001744011441809051,
+      "users_free_delivery": 21098,
+      "users_control": 20902,
+      "night_orders": 3637
+    },
+    {
+      "week_index": 7,
+      "week_start_ist": "2026-11-09",
+      "week_end_exclusive_ist": "2026-11-16",
+      "orders_per_user_free_delivery": 0.08797042373684709,
+      "orders_per_user_control": 0.08185819538800115,
+      "difference": 0.006112228348845936,
+      "ci95_low": -0.00030547404692741684,
+      "ci95_high": 0.012529930744619288,
+      "p_value": 0.06194736126154577,
+      "users_free_delivery": 21098,
+      "users_control": 20902,
+      "night_orders": 3567
+    },
+    {
+      "week_index": 8,
+      "week_start_ist": "2026-11-16",
+      "week_end_exclusive_ist": "2026-11-23",
+      "orders_per_user_free_delivery": 0.08422599298511707,
+      "orders_per_user_control": 0.08425031097502632,
+      "difference": -2.4317989909247717e-05,
+      "ci95_low": -0.006316560417744884,
+      "ci95_high": 0.006267924437926389,
+      "p_value": 0.9939562536863749,
+      "users_free_delivery": 21098,
+      "users_control": 20902,
+      "night_orders": 3538
+    }
+  ]
+}
