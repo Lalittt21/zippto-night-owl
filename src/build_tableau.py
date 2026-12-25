@@ -6,6 +6,7 @@ Open it in Tableau Desktop to confirm rendering in your installed version.
 
 import csv
 import io
+import uuid
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -71,6 +72,11 @@ def instance(parent, name):
         name=f"[{ref}]", pivot="key", type=typ)
 
 
+def simple_id(parent, name):
+    value = str(uuid.uuid5(uuid.NAMESPACE_URL, "zippto-night-owl/" + name)).upper()
+    add(parent, "simple-id", uuid="{" + value + "}")
+
+
 def datasource(root):
     ds = add(add(root, "datasources"), "datasource", caption="Night Owl metrics",
              inline="true", name=DS, version="18.1")
@@ -111,7 +117,7 @@ def worksheet(parent, name, row, col, mark, color=None):
     for index, field in enumerate(FILTERS, start=1):
         ref = field_ref(field)
         filt = add(view, "filter", **{"class": "categorical", "column": ref, "filter-group": str(index)})
-        add(filt, "groupfilter", function="level-members", level=f"[{ref.split('].[', 1)[1]}]",
+        add(filt, "groupfilter", function="level-members", level=f"[{ref.split('].[', 1)[1]}",
             **{f"{{{USER_NS}}}ui-enumeration": "all", f"{{{USER_NS}}}ui-marker": "enumerate"})
     slices = add(view, "slices")
     for field in FILTERS:
@@ -126,6 +132,7 @@ def worksheet(parent, name, row, col, mark, color=None):
         add(enc, "color", column=field_ref(color))
     add(table, "rows").text = field_ref(row) if row else ""
     add(table, "cols").text = field_ref(col) if col else ""
+    simple_id(ws, name)
 
 
 def dashboard(root):
@@ -145,6 +152,7 @@ def dashboard(root):
     for i, field in enumerate(FILTERS, start=6):
         zone(i, 81000, 9000 + (i - 6) * 11000, 18000, 10000,
              name=SHEETS[0], param=field_ref(field), mode="checkdropdown", type_v2="filter")
+    simple_id(dash, "Night Owl overview")
 
 
 def main():
@@ -162,8 +170,18 @@ def main():
     for name in SHEETS:
         add(add(views, "viewpoint", name=name), "zoom", type="entire-view")
     add(win, "active", id="-1")
+    preview = add(win, "device-preview")
+    add(preview, "device", is_portrait="true", name="Generic Phone", type="Phone")
     for name in SHEETS:
-        add(windows, "window", **{"class": "worksheet", "name": name})
+        sheet_window = add(windows, "window", **{"class": "worksheet", "name": name})
+        cards = add(sheet_window, "cards")
+        left = add(cards, "edge", name="left")
+        strip = add(left, "strip", size="160")
+        for card in ["pages", "filters", "marks"]:
+            add(strip, "card", type=card)
+        top = add(cards, "edge", name="top")
+        for card in ["columns", "rows", "title"]:
+            add(add(top, "strip", size="2147483647"), "card", type=card)
     xml = ET.tostring(root, encoding="utf-8", xml_declaration=True)
     output = ROOT / "dashboard" / "tableau" / "Zippto Night Owl.twbx"
     output.parent.mkdir(parents=True, exist_ok=True)
