@@ -27,10 +27,10 @@
       <div class="eyebrow"><span class="live-dot"></span> Launch intelligence · IST</div>
       <h1>Night operations, in focus.</h1>
       <p>Explore delivery economics across cities and hours, then compare the impact of free delivery.</p>
-      <button class="hero-link" data-tab="experiment">Explore experiment <span aria-hidden="true">↗</span></button>
+      <span class="magnetic-anchor"><button class="hero-link" data-tab="experiment">Explore experiment <span aria-hidden="true">↗</span></button></span>
     </div>
     <svg class="hero-art" viewBox="0 0 340 210" aria-hidden="true">
-      <defs><linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#97e1ce"/><stop offset="1" stop-color="#48a9a8"/></linearGradient></defs>
+      <defs><linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b7a0ff"/><stop offset=".48" stop-color="#74d9d0"/><stop offset="1" stop-color="#45a8ab"/></linearGradient></defs>
       <g fill="none" stroke="#90c8c4" opacity=".35"><ellipse cx="182" cy="106" rx="151" ry="57" transform="rotate(-19 182 106)"/><ellipse cx="182" cy="106" rx="130" ry="47" transform="rotate(-19 182 106)"/><circle cx="182" cy="106" r="79"/></g>
       <circle cx="182" cy="106" r="53" fill="url(#moon)"/><circle cx="202" cy="87" r="48" fill="#163d48"/>
       <g fill="#a4e4d5"><circle cx="54" cy="143" r="4"/><circle cx="287" cy="54" r="4"/><circle cx="101" cy="45" r="2"/><circle cx="267" cy="157" r="2"/></g>
@@ -62,8 +62,8 @@
       <article class="kpi accent"><span>Contribution / order</span><strong id="cm"></strong><small>Includes allocated store cost</small></article>
     </div>
     <div class="chart-grid">
-      <article class="card"><div class="card-head"><div><div class="kicker">Geography</div><h3>City economics</h3></div></div><p class="muted">Contribution per order. Select a city to filter the workspace.</p><div id="cityBars"></div></article>
-      <article class="card"><div class="card-head"><div><div class="kicker">Time of day</div><h3>Hourly contribution</h3></div></div><p class="muted">Select an hour to inspect its economics.</p><div id="hourChart"></div></article>
+      <article class="card"><div class="card-head"><div><div class="kicker">Geography</div><h3>City economics</h3></div></div><p class="muted">Contribution per order. Each city has its own color. Select a city to filter the workspace.</p><div id="cityBars"></div></article>
+      <article class="card"><div class="card-head"><div><div class="kicker">Time of day</div><h3>Hourly contribution</h3></div></div><p class="muted">Colors shift across the day. Select an hour to inspect its economics.</p><div id="hourChart"></div></article>
       <article class="card"><div class="card-head"><div><div class="kicker">Delivery promise</div><h3>Service performance</h3></div></div><div id="service"></div></article>
       <article class="card"><div class="card-head"><div><div class="kicker">Unit economics</div><h3>Revenue and costs</h3></div></div><div id="costs"></div></article>
     </div>
@@ -73,19 +73,70 @@
   <div class="page-intro"><div class="kicker">02 / Experiment</div><h1>Free delivery impact</h1><p>Customer level comparisons across the launch period. All assigned users are included.</p></div>
   <div class="experiment-cards" id="experimentCards"></div>
   <article class="card experiment-chart"><div class="card-head"><div><div class="kicker">Weekly effects</div><h3>Night orders per assigned user</h3></div></div>
-    <p class="muted">Select a week to inspect the difference and its 95% confidence interval.</p>
+      <p class="muted">The line shows the difference between free delivery and control. Select a point to explore that week.</p>
+      <div class="weekly-legend"><span><i class="legend-line"></i> Estimated difference</span><span><i class="legend-band"></i> 95% confidence range</span><span><i class="legend-zero"></i> No difference</span></div>
     <div id="weekly"></div><div id="weekDetail" class="detail-box" aria-live="polite"></div>
   </article>
   <article class="card"><div class="kicker">Interpretation</div><h3>Decision context</h3><p>Free delivery increased night order frequency while reducing variable contribution per assigned user. Conversion and average order value showed no clear lift. The weekly frequency difference approached zero by week 8.</p><p class="muted">The pattern is consistent with a fading response. It does not establish novelty as the cause.</p></article>
 </section>
 <section id="methods" class="page" hidden>
-  <div class="page-intro"><div class="kicker">03 / Methodology</div><h1>How the numbers work</h1><p>Definitions and assumptions behind the decision workspace.</p></div>
-  <div class="method-list">
-    <details open><summary>Time and scope</summary><p>Launch began 28 September 2026 at 00:00 IST. Night covers 00:00 through 03:59 IST. Week 9 contains the final partial day. UTC timestamps are converted to IST before classification.</p></details>
-    <details><summary>GMV, refunds and order value</summary><p>Net GMV subtracts linked refunds from gross GMV. AOV uses gross GMV divided by delivered orders. Duplicate and test orders are removed before analysis.</p></details>
-    <details><summary>Contribution and store costs</summary><p>Contribution uses the supplied goods margin and delivery fees, less rider, packaging and night store costs. Store costs are allocated across delivered orders at each store and date. Store nights without deliveries appear as unallocated costs. Hour and group filters can exclude those costs.</p></details>
-    <details><summary>Experiment design</summary><p>Customers were assigned to free delivery or control. Frequency and conversion include assigned users with zero night orders. The operational group filter describes orders and does not estimate causal effects. Weekly confidence intervals use an approximate normal method and are exploratory.</p></details>
-    <details><summary>Reproduce the analysis</summary><p>The repository contains the Python analysis, SQL queries, aggregate data and decision memo.</p><a href="https://github.com/Lalittt21/zippto-night-owl">Open project repository ↗</a></details>
+  <div class="page-intro"><div class="kicker">03 / Methodology</div><h1>Inside the analysis</h1><p>Follow the data from its original timestamps to the decision. Try each exhibit along the way.</p></div>
+  <div class="method-workspace">
+    <aside class="method-nav" aria-label="Methodology steps">
+      <div class="method-progress"><span id="methodProgress">Step 1 of 5</span><div class="method-progress-track"><i id="methodProgressBar"></i></div></div>
+      <div id="methodSteps"></div>
+    </aside>
+    <div class="method-stage">
+      <article class="method-panel card" data-method="0">
+        <div class="kicker">01 / Time and scope</div><h2>Where does night begin?</h2>
+        <p>We convert UTC timestamps to IST before classifying orders. Night runs from 00:00 through 03:59 IST. Launch began on 28 September 2026.</p>
+        <div class="exhibit">
+          <div class="exhibit-label">Try the time classifier</div>
+          <label class="method-control">Time zone<select id="timeZone"><option value="IST">IST</option><option value="UTC">UTC</option></select></label>
+          <label class="method-control">Source hour <output id="sourceHourLabel">00:00</output><input id="sourceHour" type="range" min="0" max="23" value="0"></label>
+          <div id="timeResult" class="method-result" aria-live="polite"></div>
+        </div>
+        <p class="muted">UTC is 5 hours 30 minutes behind IST. A conversion can move an order to the next local date.</p>
+      </article>
+      <article class="method-panel card" data-method="1" hidden>
+        <div class="kicker">02 / Data cleaning</div><h2>From raw rows to orders</h2>
+        <p>Choose a stage to see what changed. Mirrored duplicates were collapsed after city and timestamp normalization.</p>
+        <div id="auditSteps" class="audit-steps"></div><div id="auditDetail" class="method-result" aria-live="polite"></div>
+      </article>
+      <article class="method-panel card" data-method="2" hidden>
+        <div class="kicker">03 / Unit economics</div><h2>What drives night margin?</h2>
+        <p>Contribution subtracts rider, packaging and night store costs from the supplied goods margin and delivery fees, with refund adjustments.</p>
+        <div class="exhibit">
+          <div class="exhibit-label">Explore a cost assumption</div>
+          <label class="method-control">Cost per enabled store night <output id="storeCostLabel"></output><input id="storeCost" type="range" min="0" max="4600" step="100" value="2300"></label>
+          <div class="scenario-grid"><div><small>Scenario contribution / order</small><strong id="scenarioMargin"></strong></div><div><small>Break even store cost</small><strong id="breakEven"></strong></div></div>
+          <div id="scenarioNote" class="muted"></div>
+          <button id="resetCost" class="text-btn">Restore supplied cost</button>
+        </div>
+        <p class="muted">The scenario holds order volume and other costs constant. The analysis includes all 912 enabled store nights, including nights without deliveries.</p>
+      </article>
+      <article class="method-panel card" data-method="3" hidden>
+        <div class="kicker">04 / Experiment</div><h2>Compare assigned customers</h2>
+        <p>Each customer was assigned to free delivery or control. Users with zero night orders remain in the denominator.</p>
+        <div class="exhibit">
+          <div class="exhibit-label">Inspect an outcome</div>
+          <div class="method-options" id="methodMetrics" role="group" aria-label="Experiment outcome"></div>
+          <div id="methodEffect" class="method-result" aria-live="polite"></div>
+        </div>
+        <p class="muted">Intervals use an approximate normal method. Weekly comparisons are exploratory. A fading effect alone cannot establish novelty.</p>
+      </article>
+      <article class="method-panel card" data-method="4" hidden>
+        <div class="kicker">05 / Reproduce</div><h2>Follow the evidence</h2>
+        <p>Use the repository to trace each answer from its definition to the query and the decision memo.</p>
+        <div class="evidence-links">
+          <a href="https://github.com/Lalittt21/zippto-night-owl/blob/main/sql/answers.sql"><b>SQL queries</b><span>All 12 business questions ↗</span></a>
+          <a href="https://github.com/Lalittt21/zippto-night-owl/blob/main/reports/answer_table.md"><b>Answer table</b><span>Results and definitions ↗</span></a>
+          <a href="https://github.com/Lalittt21/zippto-night-owl/blob/main/src/analyze_challenge.py"><b>Python analysis</b><span>Cleaning and experiment calculations ↗</span></a>
+          <a href="https://github.com/Lalittt21/zippto-night-owl/blob/main/output/pdf/Zippto%20Night%20Owl%20Report.pdf"><b>Submission report</b><span>CFO memo and evidence ↗</span></a>
+        </div>
+      </article>
+      <div class="method-footer"><button id="methodPrev" class="secondary">← Previous</button><span id="methodPosition"></span><button id="methodNext" class="secondary">Next →</button></div>
+    </div>
   </div>
 </section>
 <footer><span>Zippto Night Owl · India AI Open</span><a href="https://github.com/Lalittt21/zippto-night-owl">Project repository ↗</a></footer>

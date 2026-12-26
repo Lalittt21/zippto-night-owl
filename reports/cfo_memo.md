@@ -19,3 +19,5 @@ Review rider and store costs by city and hour. Run a randomized test of a target
 The supplied cost sheet defines contribution and excludes costs such as marketing and corporate overhead. Store costs cover 57 calendar dates through the last observed date. Using 56 dates gives about −₹24.36 per night order. The experiment measures the observed launch period, and longer term behavior remains uncertain.
 
 Source and calculation details are in the [answer table](answer_table.md) and [experiment findings](preliminary_findings.md).
+
+The expanded [submission report](../output/pdf/Zippto%20Night%20Owl%20Report.pdf) includes city comparisons, weekly confidence intervals and the full audit trail.

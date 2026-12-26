@@ -4,7 +4,7 @@ Analysis of Zippto's midnight-to-4 AM grocery delivery launch: are late-night or
 
 ## Status
 
-Round 2 project in progress. The data audit, 12 answers, experiment readout, interactive dashboard and draft CFO memo are available.
+Final analysis package for India AI Open Round 2. The data audit, 12 answers, experiment readout, interactive website, Tableau workbook and CFO report are available.
 
 - [Answer table](reports/answer_table.md) and [SQL queries](sql/answers.sql)
 - [Preliminary findings](reports/preliminary_findings.md)
@@ -68,11 +68,11 @@ Run `streamlit run streamlit_app.py` after installing `requirements.txt`. To pub
 
 The HTML site is also available on GitHub Pages. The form lists Streamlit among its supported dashboard platforms.
 
-The PDF was generated with `python src/build_report_pdf.py` using ReportLab and the Windows Segoe UI fonts.
+The five-page submission PDF includes a one-page CFO decision memo, city economics, experiment estimates and weekly confidence bands, all 12 answers, and the audit trail. The PDF was generated with `python src/build_report_pdf.py` using ReportLab and the Windows Segoe UI fonts.
 
 ## Metric definitions
 
-Definitions will be confirmed against the data dictionary and cost sheet before results are reported.
+Definitions follow the supplied data dictionary and cost sheet. See the report and analysis code for the assumptions.
 
 - **GMV:** gross merchandise value before discounts and refunds, subject to source definitions.
 - **Net revenue:** GMV less discounts and refunds, using the challenge's specified treatment.
@@ -98,7 +98,7 @@ Daily checkpoints are for traceable work and review, not a claimed scoring short
 - **23 Dec:** unit economics and answers to the 12 questions.
 - **24 Dec:** experiment design checks, estimates, and uncertainty.
 - **25 Dec:** dashboard, memo, and walkthrough notes.
-- **26 Dec:** reconcile outputs, review the public links, and prepare the final submission.
+- **26 Dec:** expand the report, review the interactive methodology and weekly confidence-band chart, and prepare the release.
 
 The participant portal currently shows submission close as **27 Dec, 11:59 PM IST**. We aim to have a complete reviewed version by 26 Dec, leaving the portal's stated final day as contingency.
 
