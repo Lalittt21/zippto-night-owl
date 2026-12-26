@@ -5,7 +5,7 @@ AI assisted with the analysis plan, Python and SQL implementation, dashboard, do
 ## How the work was checked
 
 - Reconciled raw rows through exact duplicates, mirrored duplicates and test orders. Confirmed that all 10,005 cleaned refund rows link to delivered orders.
-- Compared the 12 SQLite query results with the Python analysis results. For example, both produced 316,981 delivered orders and −₹25.62 night contribution per order.
+- Compared the 12 SQLite query results with the Python analysis results using python src/validate_results.py (24 comparisons). For example, both produced 316,981 delivered orders and −₹25.62 night contribution per order.
 - Checked the experiment assignment split and prelaunch order balance. Included assigned users with zero night orders in the frequency denominator.
 - Examined the effect of charging 56 rather than 57 service dates. Night contribution remained negative.
 
@@ -15,4 +15,4 @@ The first dashboard export code misspelled the packaging cost column as `packgin
 
 ## Limitations
 
-The reported confidence intervals use approximate normal methods. Weekly comparisons are exploratory and do not adjust for multiple comparisons. The Windows computer use helper failed to start, so the website and packaged Tableau workbook were generated from source files. The Tableau workbook has not been opened for a visual check in Desktop. Power BI has an import guide and aggregate data.
+The reported confidence intervals use approximate normal methods. Weekly comparisons are exploratory and do not adjust for multiple comparisons. The website and packaged Tableau workbook were generated from source files. The workbook archive and embedded CSV were checked, and the user confirmed it opened in Tableau Desktop. Filter behavior in Tableau still needs a manual check. Power BI has an import guide and aggregate data.

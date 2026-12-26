@@ -1,0 +1,159 @@
+1
+00:00:00,450 --> 00:00:05,129
+Zippto launched grocery delivery between midnight and four in the morning.
+
+2
+00:00:05,379 --> 00:00:12,159
+We asked whether night orders cover operating costs and whether free delivery creates value.
+
+3
+00:00:12,409 --> 00:00:21,140
+Across twenty nine thousand three hundred forty three night orders, margin averaged minus twenty five rupees and sixty two paise.
+
+4
+00:00:21,390 --> 00:00:27,427
+Our recommendation is to pause broad subsidy expansion and test a targeted offer.
+
+5
+00:00:30,450 --> 00:00:36,046
+The source contained three hundred forty thousand two hundred forty nine raw order rows.
+
+6
+00:00:36,296 --> 00:00:45,503
+We removed one thousand one hundred thirty three exact duplicates and two thousand five hundred sixty nine mirrored duplicates.
+
+7
+00:00:45,753 --> 00:00:53,264
+After excluding nine hundred test rows, we retained three hundred sixteen thousand nine hundred eighty one delivered orders.
+
+8
+00:00:53,514 --> 00:00:58,925
+Refunds were linked back to original delivered orders, and every cleaned refund matched.
+
+9
+00:01:00,450 --> 00:01:07,706
+Legacy point of sale timestamps are in UTC, while app timestamps use local Indian time.
+
+10
+00:01:07,956 --> 00:01:15,526
+The analysis converts legacy timestamps to Indian time before assigning the night or day band.
+
+11
+00:01:15,776 --> 00:01:22,475
+For example, twenty hundred UTC becomes one thirty in the morning on the next local date.
+
+12
+00:01:22,725 --> 00:01:27,578
+Night runs from midnight inclusive to four in the morning exclusive.
+
+13
+00:01:30,450 --> 00:01:36,545
+Night contribution averaged minus twenty five rupees and sixty two paise per delivered order.
+
+14
+00:01:36,795 --> 00:01:42,995
+Day contribution averaged plus ninety four rupees and eighty eight paise per order.
+
+15
+00:01:43,245 --> 00:01:50,629
+Hyderabad was weakest at minus fifty six rupees and forty nine paise, followed closely by Gurugram.
+
+16
+00:01:50,879 --> 00:01:57,415
+The calculation includes rider, packaging and night store costs, with linked refund adjustments.
+
+17
+00:02:00,450 --> 00:02:08,426
+Night deliveries were on time eighty point three one percent of the time, compared with sixty six point five eight percent by day.
+
+18
+00:02:08,676 --> 00:02:16,141
+Night baskets averaged four hundred seventy five rupees, versus five hundred seventy five rupees during the day.
+
+19
+00:02:16,391 --> 00:02:22,440
+We charged all nine hundred twelve enabled store nights, including sixteen without deliveries.
+
+20
+00:02:22,690 --> 00:02:28,739
+Using fifty six rather than fifty seven service dates still leaves night contribution negative.
+
+21
+00:02:30,450 --> 00:02:36,336
+The experiment assigned forty two thousand customers to free delivery or control.
+
+22
+00:02:36,586 --> 00:02:44,249
+Free delivery had twenty one thousand ninety eight assigned customers, and control had twenty thousand nine hundred two.
+
+23
+00:02:44,499 --> 00:02:51,732
+We include customers with zero night orders in both groups when calculating order frequency.
+
+24
+00:02:51,982 --> 00:02:57,868
+The assignment split and prelaunch order balance were consistent with the planned comparison.
+
+25
+00:03:00,450 --> 00:03:05,837
+Free delivery increased night order frequency by fourteen point eight five percent.
+
+26
+00:03:06,087 --> 00:03:14,702
+Customers averaged zero point seven four seven night orders with free delivery, versus zero point six five in control.
+
+27
+00:03:14,952 --> 00:03:21,627
+Variable contribution fell by twelve rupees and seventy three paise per assigned customer.
+
+28
+00:03:21,877 --> 00:03:27,206
+Conversion and average basket value showed no clear improvement in this experiment.
+
+29
+00:03:30,450 --> 00:03:35,500
+The weekly chart shows additional night orders per one thousand assigned customers.
+
+30
+00:03:35,750 --> 00:03:43,784
+The purple line is the estimated difference, and the shaded area is the approximate ninety five percent confidence interval.
+
+31
+00:03:44,034 --> 00:03:50,536
+The estimated difference fell from about twenty nine orders in week one to nearly zero in week eight.
+
+32
+00:03:50,786 --> 00:03:56,904
+These weekly comparisons are exploratory and do not establish novelty as the cause.
+
+33
+00:04:00,450 --> 00:04:07,114
+AI assisted with drafting Python, SQL, dashboard layouts and documentation.
+
+34
+00:04:07,364 --> 00:04:15,050
+The analysis uses the supplied cost sheet and the challenge definitions to calculate the metrics.
+
+35
+00:04:15,300 --> 00:04:22,161
+We ran all twelve SQL queries and checked twenty four values against the Python results.
+
+36
+00:04:22,411 --> 00:04:27,555
+The review note also records a packaging column spelling error that was corrected.
+
+37
+00:04:30,450 --> 00:04:36,766
+Pause broad expansion of the free delivery subsidy and review costs in Hyderabad and Gurugram.
+
+38
+00:04:37,016 --> 00:04:42,670
+Test a targeted fee waiver or minimum basket threshold with randomized assignment.
+
+39
+00:04:42,920 --> 00:04:49,120
+Measure contribution per assigned customer, while monitoring conversion and service performance.
+
+40
+00:04:49,370 --> 00:04:57,253
+The report documents assumptions and limitations, including excluded overhead and uncertainty about longer term behavior.

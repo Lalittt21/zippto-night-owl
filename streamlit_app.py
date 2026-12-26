@@ -38,7 +38,7 @@ with operations:
         band = st.selectbox("Hour band", ["Night", "Day", "All hours"])
         city = st.selectbox("City", ["All cities", *sorted(metrics.city.unique())])
         week = st.selectbox("Launch week", ["All weeks", *sorted(metrics.week.unique())])
-    hour = st.selectbox("Hour in IST", ["All hours", *sorted(map(int, metrics.hour.unique()))],
+        hour = st.selectbox("Hour in IST", ["All hours", *sorted(map(int, metrics.hour.unique()))],
                             format_func=lambda h: h if isinstance(h, str) else "No orders" if h == -1 else f"{h:02d}:00")
         group = st.selectbox("Experiment group", ["All groups", *sorted(metrics.experiment_group.unique())])
     filtered = metrics.copy()

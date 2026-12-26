@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zippto Night Owl | Guided walkthrough</title>
+<style>
+:root{color-scheme:light;--ink:#18333c;--muted:#536b73;--accent:#087d77;--line:#d6e2e1;--paper:#fff;--bg:#f1f5f3;--purple:#7059c9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}a{color:var(--accent)}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+header{background:#102b36;color:white;padding:22px max(24px,calc((100vw - 1220px)/2))}header small,.eyebrow{font-weight:750;letter-spacing:.12em;text-transform:uppercase;font-size:11px}header small{color:#a6e5d3}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:5px 0}header p{color:#c3d9dc;font-size:15px}
+.layout{max-width:1220px;margin:auto;padding:24px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:20px;align-items:start}
+main{min-width:0}aside,.slide{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 22px #18333c0b}aside{padding:16px;position:sticky;top:12px}#progress{height:6px;background:var(--line);border-radius:8px;overflow:hidden;margin:9px 0 16px}#progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--purple));transition:width .2s}
+nav{display:grid;gap:5px}nav button{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid transparent;border-radius:9px;background:transparent;padding:8px;font-size:14px;font-weight:650;color:var(--muted)}nav button span{font-size:11px;background:var(--bg);border-radius:7px;padding:5px 7px}nav button[aria-current]{background:#e1f1eb;border-color:#b7dcd1;color:var(--ink)}nav button[aria-current] span{background:var(--accent);color:white}
+.slide{padding:clamp(18px,3vw,32px)}[hidden]{display:none!important}.eyebrow{color:var(--accent)}h2{font-size:clamp(25px,3vw,38px);line-height:1.18;margin:5px 0 16px}.action,.narration,.source{border:1px solid var(--line);border-radius:12px;padding:15px;margin:14px 0}.action{background:#edf6f2}.action p,.narration p{margin:6px 0}.narration{border-left:4px solid var(--purple);background:#f8f6ff}.source-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.source-head button,.footer button,.tools button{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 11px;font-size:13px;font-weight:650}.link{display:inline-block;font-size:13px;font-weight:700;margin-top:4px}figure{margin:16px 0}figure img{display:block;width:100%;border:1px solid var(--line);border-radius:10px}figcaption,.evidence{color:var(--muted);font-size:13px}figcaption{margin-top:5px}.source{background:#f4f7f7}.source-head b{font-size:14px}pre{overflow:auto;white-space:pre;line-height:1.5;font:13px/1.5 Consolas,monospace;background:#102b36;color:#e4f2ee;padding:14px;border-radius:9px;tab-size:4}.footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;color:var(--muted);font-size:13px}.footer button{padding:9px 14px}.footer button:last-child{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.tools a{font-size:13px}.hint{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr);padding:12px;gap:12px}aside{position:static}nav{grid-template-columns:repeat(7,minmax(0,1fr))}nav button{justify-content:center;padding:5px;font-size:0}nav button span{font-size:12px}.hint{display:none}}
+@media print{header{background:white;color:var(--ink)}header p{color:var(--muted)}.layout{display:block;padding:0}aside,.footer,.tools,button{display:none!important}.slide[hidden],.slide{display:block!important;break-before:page;box-shadow:none;border:0}pre{white-space:pre-wrap}}
+</style>
+</head>
+<body>
+<header><small>India AI Open / Presentation guide</small><h1>Zippto Night Owl</h1><p>Seven guided steps · About 7 minutes · Live dashboard and source evidence</p></header>
+<div class="layout">
+<aside><b id="progressText">Step 1 of 7</b><div id="progress"><i></i></div><nav aria-label="Walkthrough steps"><button data-step="0" aria-current="step"><span>01</span>The decision</button><button data-step="1" ><span>02</span>Clean the data</button><button data-step="2" ><span>03</span>Understand the costs</button><button data-step="3" ><span>04</span>Read the experiment</button><button data-step="4" ><span>05</span>Check the answers</button><button data-step="5" ><span>06</span>Explain AI assistance</button><button data-step="6" ><span>07</span>Recommend the next test</button></nav><div class="tools"><button id="print" type="button">Print guide</button><a href="https://lalittt21.github.io/zippto-night-owl/" target="_blank" rel="noopener">Live dashboard ↗</a><a href="https://github.com/Lalittt21/zippto-night-owl/blob/main/output/video/Zippto%20Night%20Owl%20Walkthrough.mp4" target="_blank" rel="noopener">Watch video ↗</a></div><p class="hint">Use the arrow keys to move between steps. Read the speaker notes aloud or use the read-aloud button.</p></aside>
+<main><article class="slide" id="step-0" ><div class="eyebrow">Step 1 · 45 sec</div><h2>The decision</h2><div class="action"><b>Show on screen</b><p>Show Operations. Select Hyderabad, then reset the filters.</p><a class="link" href="https://lalittt21.github.io/zippto-night-owl/#overview" target="_blank" rel="noopener">Open live overview ↗</a></div><div class="narration"><div class="source-head"><b>Speaker notes</b><button class="speak" type="button">Read aloud</button></div><p>Zippto launched delivery between midnight and 4 AM. Our questions are whether night orders cover the supplied costs and whether free delivery creates incremental value. Across 29,343 delivered night orders, contribution averaged minus ₹25.62 per order. Hyderabad was the weakest city at minus ₹56.49.</p></div><figure><img src="walkthrough-assets/operations.png" alt="Captured live dashboard, operations view"><figcaption>Captured from the live dashboard · 26 Dec 2026</figcaption></figure><p class="evidence">The dashboard starts with night operations. City filters recalculate ratios from aggregate totals.</p><div class="source"><div class="source-head"><b>sql/answers.sql · L25</b><button class="copy" type="button">Copy code</button></div><pre><code>-- Q6
+SELECT &#x27;Night&#x27; AS band,
+       ROUND((SUM(variable_cm) - (SELECT SUM(cost) FROM store_nights)) / COUNT(*), 2) AS cm_per_order
+FROM orders WHERE since_launch = 1 AND night = 1
+UNION ALL
+SELECT &#x27;Day&#x27;, ROUND(AVG(variable_cm), 2)
+FROM orders WHERE since_launch = 1 AND night = 0;</code></pre><a href="https://github.com/Lalittt21/zippto-night-owl/blob/main/sql/answers.sql#L25-L31" target="_blank" rel="noopener">Open source file ↗</a></div></article>
+<article class="slide" id="step-1" hidden><div class="eyebrow">Step 2 · 60 sec</div><h2>Clean the data</h2><div class="action"><b>Show on screen</b><p>Open Methodology, choose Data cleaning, and select each audit stage.</p><a class="link" href="https://lalittt21.github.io/zippto-night-owl/#methods" target="_blank" rel="noopener">Open live methods ↗</a></div><div class="narration"><div class="source-head"><b>Speaker notes</b><button class="speak" type="button">Read aloud</button></div><p>The raw file contains 340,249 rows. We removed 1,133 exact duplicates, 2,569 mirrored duplicates and 900 test rows. That leaves 316,981 delivered orders across the full 16 weeks. Legacy timestamps are converted to IST before classification. Refunds link back to the original order.</p></div><figure><img src="walkthrough-assets/methods.png" alt="Captured live dashboard, methods view"><figcaption>Captured from the live dashboard · 26 Dec 2026</figcaption></figure><p class="evidence">The time conversion below is from the analysis code. For example, 20:00 UTC becomes 01:30 IST the next day.</p><div class="source"><div class="source-head"><b>src/analyze_challenge.py · L65</b><button class="copy" type="button">Copy code</button></div><pre><code>def local_time(frame: pd.DataFrame) -&gt; pd.Series:
+    &quot;&quot;&quot;Legacy POS values are UTC (Z); app values are naive IST wall-clock times.&quot;&quot;&quot;
+    result = pd.Series(pd.NaT, index=frame.index, dtype=&quot;datetime64[ns]&quot;)
+    legacy = frame[&quot;source_system&quot;].eq(&quot;legacy_pos&quot;)
+    result.loc[legacy] = (
+        pd.to_datetime(frame.loc[legacy, &quot;created_at&quot;], utc=True, errors=&quot;coerce&quot;)
+        .dt.tz_convert(&quot;Asia/Kolkata&quot;)
+        .dt.tz_localize(None)
+    )
+    result.loc[~legacy] = pd.to_datetime(frame.loc[~legacy, &quot;created_at&quot;], errors=&quot;coerce&quot;)
+    return result
+</code></pre><a href="https://github.com/Lalittt21/zippto-night-owl/blob/main/src/analyze_challenge.py#L65-L76" target="_blank" rel="noopener">Open source file ↗</a></div></article>
+<article class="slide" id="step-2" hidden><div class="eyebrow">Step 3 · 60 sec</div><h2>Understand the costs</h2><div class="action"><b>Show on screen</b><p>Choose Unit economics. Move the cost slider, then restore the supplied cost.</p><a class="link" href="https://lalittt21.github.io/zippto-night-owl/#methods" target="_blank" rel="noopener">Open live methods ↗</a></div><div class="narration"><div class="source-head"><b>Speaker notes</b><button class="speak" type="button">Read aloud</button></div><p>Contribution includes the goods margin and delivery fees, with refund adjustments, less rider, packaging and night-store costs. Night contribution was minus ₹25.62 per order versus plus ₹94.88 during the day. The calculation charges all 912 enabled store nights, including 16 without deliveries. The simulator holds volume and other costs constant.</p></div><figure><img src="walkthrough-assets/methods.png" alt="Captured live dashboard, methods view"><figcaption>Captured from the live dashboard · 26 Dec 2026</figcaption></figure><p class="evidence">The code subtracts total fixed store costs from variable contribution. The 57-date assumption includes a partial final date.</p><div class="source"><div class="source-head"><b>src/analyze_challenge.py · L192</b><button class="copy" type="button">Copy code</button></div><pre><code>    night_variable_cm = float(night.variable_cm_after_refund.sum())
+    night_full_cm = night_variable_cm - total_fixed_store_cost
+    day_full_cm = float(day.variable_cm_after_refund.sum())
+</code></pre><a href="https://github.com/Lalittt21/zippto-night-owl/blob/main/src/analyze_challenge.py#L192-L195" target="_blank" rel="noopener">Open source file ↗</a></div></article>
+<article class="slide" id="step-3" hidden><div class="eyebrow">Step 4 · 75 sec</div><h2>Read the experiment</h2><div class="action"><b>Show on screen</b><p>Open Experiment. Select Week 1 and Week 8 and compare the shaded ranges.</p><a class="link" href="https://lalittt21.github.io/zippto-night-owl/#experiment" target="_blank" rel="noopener">Open live experiment ↗</a></div><div class="narration"><div class="source-head"><b>Speaker notes</b><button class="speak" type="button">Read aloud</button></div><p>Customers were assigned to free delivery or control. We include all 42,000 assigned customers, even those with no night orders. Free delivery increased night order frequency by 14.85%, while variable contribution fell by ₹12.73 per assigned customer. The weekly difference approached zero by week 8. The shaded band shows approximate 95% confidence intervals. The weekly pattern does not establish novelty as the cause.</p></div><figure><img src="walkthrough-assets/experiment.png" alt="Captured live dashboard, experiment view"><figcaption>Captured from the live dashboard · 26 Dec 2026</figcaption></figure><p class="evidence">The SQL left join retains assigned customers who placed no night orders. The Python analysis also fills missing counts with zero.</p><div class="source"><div class="source-head"><b>sql/answers.sql · L64</b><button class="copy" type="button">Copy code</button></div><pre><code>-- Q12
+WITH counts AS (
+  SELECT customer_id, COUNT(*) AS night_orders FROM orders
+  WHERE since_launch = 1 AND night = 1 GROUP BY customer_id
+), rates AS (
+  SELECT a.experiment_group, AVG(COALESCE(c.night_orders, 0) * 1.0) AS orders_per_user
+  FROM assignments a LEFT JOIN counts c ON a.customer_id = c.customer_id
+  GROUP BY a.experiment_group
+)
+SELECT (SELECT orders_per_user FROM rates WHERE experiment_group = &#x27;free_delivery&#x27;) AS free_delivery,
+       (SELECT orders_per_user FROM rates WHERE experiment_group = &#x27;control&#x27;) AS control,
+       100.0 * ((SELECT orders_per_user FROM rates WHERE experiment_group = &#x27;free_delivery&#x27;) /</code></pre><a href="https://github.com/Lalittt21/zippto-night-owl/blob/main/sql/answers.sql#L64-L75" target="_blank" rel="noopener">Open source file ↗</a></div></article>
+<article class="slide" id="step-4" hidden><div class="eyebrow">Step 5 · 60 sec</div><h2>Check the answers</h2><div class="action"><b>Show on screen</b><p>Open the SQL answers and run the reconciliation commands below if your local checkout includes the validation script.</p><a class="link" href="https://lalittt21.github.io/zippto-night-owl/#overview" target="_blank" rel="noopener">Open live overview ↗</a></div><div class="narration"><div class="source-head"><b>Speaker notes</b><button class="speak" type="button">Read aloud</button></div><p>I can trace the 12 answers to SQL queries and compare them with the Python outputs. The validation script checks 24 values, including city totals, margins and experiment frequency. The analysis and query scripts create the outputs used for this check.</p></div><p class="evidence">Run python src/analyze_challenge.py, then python src/build_answer_db.py, then python src/validate_results.py. The expected result is PASS: 24 comparisons covering Q1-Q12. Raw challenge files are required locally.</p><div class="source"><div class="source-head"><b>src/validate_results.py · L14</b><button class="copy" type="button">Copy code</button></div><pre><code>    def compare(name, actual, expected, tolerance=0.00006):
+        if not math.isclose(float(actual), float(expected), rel_tol=1e-10, abs_tol=tolerance):
+            raise AssertionError(f&quot;{name}: SQL {actual} != analysis {expected}&quot;)
+        checks.append(name)
+    compare(&quot;Q1&quot;, sql[&quot;Q1&quot;][0][&quot;delivered_orders&quot;], a[&quot;Q1_delivered_orders_all_weeks&quot;])
+    city = {r[&quot;city&quot;]:r[&quot;net_gmv_inr&quot;] for r in a[&quot;Q2_net_gmv_by_city_since_launch_inr&quot;]}
+    assert set(city)=={r[&quot;city&quot;] for r in sql[&quot;Q2&quot;]}
+    for r in sql[&quot;Q2&quot;]: compare(&quot;Q2 &quot;+r[&quot;city&quot;],r[&quot;net_gmv_inr&quot;],city[r[&quot;city&quot;]],0.011)</code></pre><a href="https://github.com/Lalittt21/zippto-night-owl/blob/main/src/validate_results.py" target="_blank" rel="noopener">Open source file ↗</a></div><pre class="commands"><code>python src/analyze_challenge.py
+python src/build_answer_db.py
+python src/validate_results.py</code></pre></article>
+<article class="slide" id="step-5" hidden><div class="eyebrow">Step 6 · 60 sec</div><h2>Explain AI assistance</h2><div class="action"><b>Show on screen</b><p>Open the AI review note and show the code or query you have just explained.</p><a class="link" href="https://lalittt21.github.io/zippto-night-owl/#methods" target="_blank" rel="noopener">Open live methods ↗</a></div><div class="narration"><div class="source-head"><b>Speaker notes</b><button class="speak" type="button">Read aloud</button></div><p>AI assisted with drafting the analysis, SQL, dashboard and documentation. The supplied definitions and cost sheet guided the calculations. We checked the cleaning counts, reconciled SQL against Python and examined the 56 versus 57 date assumption. The review note records a packaging-column spelling mismatch that was corrected. I can explain and reproduce the checks shown here.</p></div><p class="evidence">Describe only checks you personally understand. The AI review note documents the typo. Weekly comparisons are exploratory and do not adjust for multiple testing.</p><a class="link" href="https://github.com/Lalittt21/zippto-night-owl/blob/main/docs/ai_use.md" target="_blank" rel="noopener">Open AI review note ↗</a></article>
+<article class="slide" id="step-6" hidden><div class="eyebrow">Step 7 · 45 sec</div><h2>Recommend the next test</h2><div class="action"><b>Show on screen</b><p>Open the CFO memo in the report. Summarize the decision and the main uncertainty.</p><a class="link" href="https://lalittt21.github.io/zippto-night-owl/#experiment" target="_blank" rel="noopener">Open live experiment ↗</a></div><div class="narration"><div class="source-head"><b>Speaker notes</b><button class="speak" type="button">Read aloud</button></div><p>I recommend pausing broad expansion of the free-delivery subsidy, reviewing Hyderabad and Gurugram costs, and testing a targeted waiver or minimum basket threshold. Use contribution per assigned customer as the primary outcome and track conversion and service. The cost sheet excludes marketing and corporate overhead, and longer-term behavior remains uncertain.</p></div><p class="evidence">The five-page report includes the one-page CFO memo, city comparisons, experiment results, all 12 answers and the audit trail.</p><a class="link" href="https://github.com/Lalittt21/zippto-night-owl/blob/main/output/pdf/Zippto%20Night%20Owl%20Report.pdf" target="_blank" rel="noopener">Open report ↗</a></article><div class="footer"><button id="prev" type="button">← Previous</button><span id="position" aria-live="polite"></span><button id="next" type="button">Next →</button></div><p id="status" role="status" class="hint"></p></main>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')], nav=[...document.querySelectorAll('nav button')];
+let current=0;
+function show(i){
+ current=Math.max(0,Math.min(slides.length-1,i));
+ if('speechSynthesis' in window) speechSynthesis.cancel();
+ slides.forEach((s,n)=>s.hidden=n!==current);
+ nav.forEach((b,n)=>n===current?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+ document.getElementById('progressText').textContent='Step '+(current+1)+' of '+slides.length;
+ document.querySelector('#progress i').style.width=100*(current+1)/slides.length+'%';
+ document.getElementById('position').textContent=(current+1)+' / '+slides.length;
+ document.getElementById('prev').disabled=current===0;
+ document.getElementById('next').textContent=current===slides.length-1?'Start again':'Next →';
+}
+nav.forEach((b,i)=>b.onclick=()=>show(i));
+document.getElementById('prev').onclick=()=>show(current-1);
+document.getElementById('next').onclick=()=>show(current===slides.length-1?0:current+1);
+document.getElementById('print').onclick=()=>window.print();
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,select,textarea,button,a'))return;
+ if(e.key==='ArrowRight'){e.preventDefault();show(current+1)}
+ if(e.key==='ArrowLeft'){e.preventDefault();show(current-1)}
+});
+document.querySelectorAll('.speak').forEach(b=>b.onclick=()=>{
+ if(!('speechSynthesis' in window)){document.getElementById('status').textContent='Read aloud is unavailable in this browser.';return}
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(b.closest('.narration').querySelector('p').textContent);
+ utterance.lang='en-IN';utterance.rate=.95;speechSynthesis.speak(utterance);
+});
+document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{
+ try{await navigator.clipboard.writeText(b.closest('.source').querySelector('code').textContent);b.textContent='Copied'}
+ catch{b.textContent='Select code to copy'}
+ setTimeout(()=>b.textContent='Copy code',1800);
+});
+if(location.protocol==='file:') document.querySelectorAll('.source a').forEach(a=>{if(a.href.includes('/src/validate_results.py')) a.href='../src/validate_results.py';});
+show(0);
+</script>
+</body>
+</html>
+
+
+
+
